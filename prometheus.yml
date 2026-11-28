@@ -1,0 +1,12 @@
+# Prometheus scrape config for the Quescom NOC monitoring plane.
+global:
+  scrape_interval: 30s
+
+scrape_configs:
+  # Edge router + switches (enable SNMP exporter on the host side)
+  - job_name: "snmp-network"
+    static_configs:
+      - targets:
+          - "router-mgmt:9116"   # replace with real mgmt IPs
+          - "sw1:9116"
+          - "sw2:9116"
